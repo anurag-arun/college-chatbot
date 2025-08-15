@@ -1,0 +1,10 @@
+intent,keywords,response
+greeting,hello|hi|hey,"Hi there! 👋 How can I help you today?"
+events,events|fest|celebration,"Our Annual College Fest is in October with sports, cultural, and technical events!"
+fees,fees|payment|due,"The fee payment deadline is the 15th of every month. Please pay at the accounts office."
+library,library|books|reading,"The library is open from 9 AM to 4 PM, Monday to Saturday (Except Govt Holidays)."
+principal,principal|head|sir,"Our principal is Dr. Gopaliah. You can meet him between 9 AM and 4 PM."
+canteen,canteen|food|snacks,"The canteen serves snacks, lunch, and beverages from 9 AM to 5 PM."
+sports,sports|games|tournament,"We have cricket, football, volleyball, badminton, and more in our sports complex."
+admission,admission|apply|enroll,"Admissions start in May. You can apply online through our college website."
+goodbye,goodbye|bye|see you,"Goodbye! Have a great day!"

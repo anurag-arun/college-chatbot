@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>College Chatbot </title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e5ddd5;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    h2 {
+      background: #075E54;
+      color: white;
+      padding: 10px;
+      margin: 0;
+      text-align: center;
+    }
+    #chatbox {
+      flex: 1;
+      overflow-y: auto;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+    }
+    .message {
+      max-width: 70%;
+      padding: 10px;
+      border-radius: 10px;
+      margin: 5px 0;
+      word-wrap: break-word;
+      animation: fadeIn 0.2s ease-in;
+    }
+    .user {
+      background: #dcf8c6;
+      align-self: flex-end;
+    }
+    .bot {
+      background: white;
+      align-self: flex-start;
+    }
+    #inputArea {
+      display: flex;
+      align-items: center;
+      padding: 40px;
+      background: #f0f0f0;
+    }
+    #userInput {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      outline: none;
+    }
+    button, .icon-btn {
+      padding: 10px;
+      margin-left: 10px;
+      border: none;
+      background: #0e0ad6;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .icon-btn {
+      background: transparent;
+      color: #128C7E;
+      font-size: 20px;
+    }
+    .icon-btn:hover {
+      color: #075E54;
+    }
+    button:hover {
+      background: #0d6e63;
+    }
+    input[type="file"] {
+      display: none;
+    }
+    img.preview {
+      max-width: 200px;
+      border-radius: 10px;
+      margin-top: 5px;
+      animation: fadeIn 0.2s ease-in;
+    }
+    footer {
+      background: #da0824;
+      color: white;
+      text-align: center;
+      padding: 1px;
+      font-size: 14px;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      line-height: 1.2;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h2>College Chatbot</h2>
+  <div id="chatbox"></div>
+
+  <div id="inputArea">
+    <!-- Media Upload -->
+    <label class="icon-btn" for="fileInput">📎</label>
+    <input type="file" id="fileInput" onchange="handleFileUpload(event)">
+    
+    <!-- Text Input -->
+    <input type="text" id="userInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter') sendMessage()" />
+    
+    <!-- Audio Icon (SVG) -->
+    <button class="icon-btn" onclick="startVoiceInput()" title="Voice Input">
+      <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="20" fill="#128C7E">
+        <path d="M12 14a3 3 0 003-3V6a3 3 0 10-6 0v5a3 3 0 003 3zm4-3a4 4 0 01-8 0H6a6 6 0 0012 0h-2z"/>
+        <path d="M19 11h-2a5 5 0 01-10 0H5a7 7 0 0014 0z"/>
+      </svg>
+    </button>
+    
+    <!-- Send Button -->
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <footer>
+    © 2025  All rights reserved. <br>
+    Designed & Developed by ANURAG
+  </footer>
+
+  <script>
+    function getBotReply(message) {
+      message = message.toLowerCase();
+      if (message.includes("hello") || message.includes("hi")) return "Hi there! How can I help you today?";
+      if (message.includes("events") || message.includes("fest")) return "Our Annual College Fest is in october with sports, cultural, and technical events!";
+      if (message.includes("fees") || message.includes("payment")) return "The fee payment deadline is the 15th of every month. You can pay at the accounts office.";
+      if (message.includes("library") || message.includes("books")) return "The library is open from 9 AM to 4 PM, Monday to Saturday.";
+      if (message.includes("principal")) return "Our principal is Dr. Gopaliah. You can meet him between 9 AM and 4 PM.";
+      if (message.includes("canteen") || message.includes("food")) return "The canteen serves snacks, lunch, and beverages from 9 AM to 5 PM.";
+      if (message.includes("sports")) return "We have cricket, football, volleyball, badminton, and more in our sports complex.";
+      if (message.includes("admission")) return "Admissions start in May. You can apply online through our college website.";
+      if (message.includes("goodbye") || message.includes("bye")) return "Goodbye! Have a great day!";
+      return "Sorry, I don't have information on that. Please contact the college office for details.";
+    }
+
+    function sendMessage() {
+      const userInput = document.getElementById("userInput").value;
+      if (!userInput) return;
+      addMessage(userInput, "user");
+      const botReply = getBotReply(userInput);
+      setTimeout(() => addMessage(botReply, "bot"), 500);
+      document.getElementById("userInput").value = "";
+    }
+
+    function addMessage(text, sender) {
+      const chatbox = document.getElementById("chatbox");
+      const msg = document.createElement("div");
+      msg.classList.add("message", sender);
+      msg.textContent = text;
+      chatbox.appendChild(msg);
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    function addImageMessage(src, sender) {
+      const chatbox = document.getElementById("chatbox");
+      const img = document.createElement("img");
+      img.src = src;
+      img.classList.add("preview", sender);
+      chatbox.appendChild(img);
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (file) {
+        addMessage(`📎 ${file.name}`, "user");
+        if (file.type.startsWith("image/")) {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            addImageMessage(e.target.result, "user");
+            setTimeout(() => {
+              addMessage(`Thanks for sending "${file.name}". Can you tell me more about it?`, "bot");
+            }, 500);
+          };
+          reader.readAsDataURL(file);
+        } else {
+          setTimeout(() => {
+            addMessage(`Thanks for sending "${file.name}". Can you tell me more about it?`, "bot");
+          }, 500);
+        }
+      }
+    }
+
+    function startVoiceInput() {
+      if (!('webkitSpeechRecognition' in window)) {
+        alert("Sorry, your browser does not support speech recognition.");
+        return;
+      }
+      const recognition = new webkitSpeechRecognition();
+      recognition.lang = "en-US";
+      recognition.start();
+      recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript;
+        addMessage(transcript, "user");
+        const botReply = getBotReply(transcript);
+        setTimeout(() => addMessage(botReply, "bot"), 500);
+      };
+      recognition.onerror = function() {
+        alert("Voice input failed. Please try again.");
+      };
+    }
+
+    // Welcome message on page load
+    window.onload = function() {
+      addMessage("Hello! 👋 I’m your college assistant bot. You can ask me about events, fees, library, admissions, and more!", "bot");
+    };
+  </script>
+</body>
+</html>
